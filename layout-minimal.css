@@ -192,6 +192,10 @@ footer {
     }
 }
 
+#settings .modal-body {
+    padding: 0;
+}
+
 .settings-group {
     margin-bottom: 0;
     border-radius: 0 !important;
