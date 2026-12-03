@@ -4,6 +4,7 @@
     /* required by beybuilder.css layout */
     --color-border: var(--bs-border-color);
     --color-text-muted: #6c757d;
+    --color-table-row-alt: rgba(0, 0, 0, 0.04);
 
     --meta-theme-color: var(--bs-primary);
 

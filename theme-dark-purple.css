@@ -38,7 +38,7 @@
     --color-nav-link-hover: #9857c2;
 
     --color-table-header: #35145c;
-    --color-table-row-alt: #2a0f4a;
+    --color-table-row-alt: #321456;
 
     --color-btn-disabled-text: #000000;
     --color-btn-disabled-bg: #f8f9fa;
@@ -314,17 +314,19 @@ footer {
     gap: 0;
 }
 
-.parts-records-panel,
-.parts-records-results {
+.parts-records-panel
+/*, .parts-records-results  */
+{
     border-color: var(--color-border);
     background-color: var(--color-surface-alt);
     border-radius: 0 !important;
 }
-
+/* 
 .parts-records-body .row > [class*="col-"] {
     padding-left: 0;
     padding-right: 0;
 }
+*/
 
 @media (min-width: 768px) {
     .parts-records-body .row > [class*="col-"] + [class*="col-"] .parts-records-panel {
