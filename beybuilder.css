@@ -676,6 +676,10 @@ body {
     display: none;
 }
 
+#matchupHolder {
+    background-color: transparent;
+}
+
 #matchupHistStatsTable {
     margin: 0.75rem 0;
 }
