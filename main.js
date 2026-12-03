@@ -148,9 +148,11 @@ const restoreBackupModal = new bootstrap.Modal(document.getElementById('areYouSu
 const restoreBackupConfirmMsg = document.getElementById('restoreBackupConfirmMsg');
 const fileInput = document.getElementById('importDbFile');
 
-//theme switcher
-var themeSelect = document.getElementById("themeSelect");
-var themeLink = document.getElementById("theme");
+// appearance switcher (layout + color)
+var layoutSelect = document.getElementById("layoutSelect");
+var colorSelect = document.getElementById("colorSelect");
+var layoutThemeLink = document.getElementById("layoutTheme");
+var colorThemeLink = document.getElementById("colorTheme");
 // checkbox to enable OBS overlay button
 const enableOverlayBtnsCheckbox = document.getElementById("enableOverlayBtnsCheckbox");
 
@@ -184,7 +186,7 @@ var wasOverlayGenerated = false;
 var wasSwapGenerated = false;
 
 // settings, pouchDB json objects
-var selectedTheme; // pouchDB json with string "name"
+var selectedTheme; // pouchDB json { layout, color }
 var overlaySetting; // pouchDB json with boolean "value"
 var selectedStadium; // pouchDB json with string "stadiumId"
 
@@ -2556,42 +2558,62 @@ function themeSwitchListener(){
 
     console.log("called themeSwitchListener()");
 
-    themeSelect.addEventListener('change', function() {
-        saveTheme(themeSelect.value);
+    layoutSelect.addEventListener('change', function() {
+        saveAppearance();
+    });
+    colorSelect.addEventListener('change', function() {
+        saveAppearance();
     });
 }
 
-var THEME_MIGRATION = {
-    "default": "light",
-    "grey": "dark",
-    "wbo": "light"
+var LEGACY_THEME_MIGRATION = {
+    "light": { layout: "modern", color: "light" },
+    "dark": { layout: "modern", color: "dark" },
+    "dark-purple": { layout: "minimal", color: "purple" },
+    "light-plain": { layout: "minimal", color: "light" },
+    "none": { layout: "modern", color: "none" },
+    "default": { layout: "modern", color: "light" },
+    "wbo": { layout: "modern", color: "light" },
+    "grey": { layout: "modern", color: "dark" }
 };
 
-function normalizeThemeName(themeName) {
-    if (themeName == null || themeName.trim().length === 0) {
-        return "light";
+var VALID_LAYOUTS = { modern: true, minimal: true };
+var VALID_COLORS = { light: true, dark: true, purple: true, none: true };
+
+var COLOR_META = {
+    light: "#4f5fd0",
+    dark: "#1a1d27",
+    purple: "#20083a",
+    none: "#0d6efd"
+};
+
+function normalizeAppearance(doc) {
+    var layout = doc && doc.layout;
+    var color = doc && doc.color;
+    if (VALID_LAYOUTS[layout] && VALID_COLORS[color]) {
+        return { layout: layout, color: color };
     }
-    var key = themeName.toLowerCase();
-    return THEME_MIGRATION[key] || key;
+    var legacyName = doc && doc.name != null ? String(doc.name).toLowerCase().trim() : "";
+    if (legacyName.length === 0) {
+        return { layout: "modern", color: "light" };
+    }
+    return LEGACY_THEME_MIGRATION[legacyName] || { layout: "modern", color: "light" };
 }
 
-function applyThemeCss(themeName) {
-    var resolved = normalizeThemeName(themeName);
-    themeLink.href = "./theme-" + resolved + ".css";
-    themeSelect.value = resolved;
+function applyAppearanceCss(layout, color) {
+    if (!VALID_LAYOUTS[layout]) {
+        layout = "modern";
+    }
+    if (!VALID_COLORS[color]) {
+        color = "light";
+    }
+    layoutThemeLink.href = "./layout-" + layout + ".css";
+    colorThemeLink.href = "./color-" + color + ".css";
+    layoutSelect.value = layout;
+    colorSelect.value = color;
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-        if (resolved === "dark") {
-            metaTheme.content = "#1a1d27";
-        } else if (resolved === "dark-purple") {
-            metaTheme.content = "#20083a";
-        } else if (resolved === "light-plain") {
-            metaTheme.content = "#3b6ea5";
-        } else if (resolved === "none") {
-            metaTheme.content = "#0d6efd";
-        } else {
-            metaTheme.content = "#4f5fd0";
-        }
+        metaTheme.content = COLOR_META[color] || COLOR_META.light;
     }
 }
 
@@ -2601,7 +2623,8 @@ function saveThemeDoc(doc, callback) {
             selectedTheme = {
                 _id: result.id,
                 _rev: result.rev,
-                name: doc.name
+                layout: doc.layout,
+                color: doc.color
             };
             if (callback) {
                 callback(null, selectedTheme);
@@ -2616,7 +2639,9 @@ function saveThemeDoc(doc, callback) {
                     }
                     return;
                 }
-                fresh.name = doc.name;
+                fresh.layout = doc.layout;
+                fresh.color = doc.color;
+                delete fresh.name;
                 saveThemeDoc(fresh, callback);
             });
             return;
@@ -2627,28 +2652,44 @@ function saveThemeDoc(doc, callback) {
     });
 }
 
-function saveTheme(themeName) {
+function saveAppearance() {
     console.log('Current DB theme:');
     console.log(JSON.stringify(selectedTheme));
+    var appearance = {
+        layout: layoutSelect.value,
+        color: colorSelect.value
+    };
+    if (!VALID_LAYOUTS[appearance.layout]) {
+        appearance.layout = "modern";
+    }
+    if (!VALID_COLORS[appearance.color]) {
+        appearance.color = "light";
+    }
     if (selectedTheme == null) {
         selectedTheme = {
             _id: "selectedTheme",
-            name: "light"
+            layout: appearance.layout,
+            color: appearance.color
         };
+    } else {
+        selectedTheme.layout = appearance.layout;
+        selectedTheme.color = appearance.color;
+        delete selectedTheme.name;
     }
-    var name = themeName != null && themeName.trim().length > 0
-        ? normalizeThemeName(themeSelect.value)
-        : normalizeThemeName(selectedTheme.name);
-    selectedTheme.name = name;
     saveThemeDoc(selectedTheme, function(err) {
         if (!err) {
-            console.log('Saved theme selection');
-            applyThemeCss(name);
+            console.log('Saved appearance selection');
+            applyAppearanceCss(appearance.layout, appearance.color);
         }
         else {
             console.log(err);
         }
     });
+}
+
+/** @deprecated use saveAppearance — kept for call sites that still say saveTheme() */
+function saveTheme() {
+    saveAppearance();
 }
 
 function loadTheme(){
@@ -2658,10 +2699,15 @@ function loadTheme(){
             selectedTheme = result;
             console.log('Loaded saved theme');
             console.log(JSON.stringify(result));
-            var resolved = normalizeThemeName(selectedTheme.name);
-            applyThemeCss(resolved);
-            if (resolved !== selectedTheme.name) {
-                selectedTheme.name = resolved;
+            var appearance = normalizeAppearance(selectedTheme);
+            applyAppearanceCss(appearance.layout, appearance.color);
+            var needsMigrate = selectedTheme.layout !== appearance.layout
+                || selectedTheme.color !== appearance.color
+                || selectedTheme.name != null;
+            if (needsMigrate) {
+                selectedTheme.layout = appearance.layout;
+                selectedTheme.color = appearance.color;
+                delete selectedTheme.name;
                 saveThemeDoc(selectedTheme, function(saveErr) {
                     if (saveErr) {
                         console.log(saveErr);
@@ -2672,8 +2718,8 @@ function loadTheme(){
         else {
             console.log(err);
             if (err.status === 404) {
-                console.log("No existing theme. Using light");
-                saveTheme();
+                console.log("No existing theme. Using modern + light");
+                saveAppearance();
             }
         }
     });

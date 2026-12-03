@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beybuilderx-cache-v4';
+const CACHE_NAME = 'beybuilderx-cache-v5';
 const PRECACHE_URLS = [
   'pwa/registerSW.js',
   // main application
@@ -13,9 +13,12 @@ const PRECACHE_URLS = [
   'migrations/versions/001_stadium_vs_records.js',
   // themes
   'beybuilder.css',
-  'theme-light.css',
-  'theme-dark.css',
-  'theme-none.css',
+  'layout-modern.css',
+  'layout-minimal.css',
+  'color-light.css',
+  'color-dark.css',
+  'color-purple.css',
+  'color-none.css',
   'theme-obs-overlay.css',
   // images
   'images/BeyBuilder_Logo2.png',

@@ -29,7 +29,8 @@
 
     <link href="./libraries/bootstrap/bootstrap.css" rel="stylesheet" />
     <link href="./beybuilder.css" rel="stylesheet" />
-    <link href="./theme-light.css" rel="stylesheet" id="theme" />
+    <link href="./layout-modern.css" rel="stylesheet" id="layoutTheme" />
+    <link href="./color-light.css" rel="stylesheet" id="colorTheme" />
     <script src="./libraries/bootstrap/bootstrap.bundle.js"></script>
 
     <!-- PWA -->
@@ -623,13 +624,21 @@
                         <div class="settings-group-heading">Appearance</div>
                         <div class="settings-row">
                             <div class="settings-row-text">
-                                <div class="settings-row-label">Theme</div>
+                                <div class="settings-row-label">Layout</div>
                             </div>
-                            <select id="themeSelect" class="select-basic form-select form-select-sm settings-control" aria-label="Theme">
+                            <select id="layoutSelect" class="select-basic form-select form-select-sm settings-control" aria-label="Layout">
+                                <option value="modern">Modern</option>
+                                <option value="minimal">Minimal</option>
+                            </select>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-row-text">
+                                <div class="settings-row-label">Color</div>
+                            </div>
+                            <select id="colorSelect" class="select-basic form-select form-select-sm settings-control" aria-label="Color">
                                 <option value="light">Light</option>
-                                <option value="light-plain">Light Plain</option>
                                 <option value="dark">Dark</option>
-                                <option value="dark-purple">Dark Purple</option>
+                                <option value="purple">Purple</option>
                                 <option value="none">None (Bootstrap)</option>
                             </select>
                         </div>
