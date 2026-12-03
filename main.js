@@ -2585,6 +2585,8 @@ function applyThemeCss(themeName) {
             metaTheme.content = "#1a1d27";
         } else if (resolved === "dark-purple") {
             metaTheme.content = "#20083a";
+        } else if (resolved === "light-plain") {
+            metaTheme.content = "#3b6ea5";
         } else if (resolved === "none") {
             metaTheme.content = "#0d6efd";
         } else {
