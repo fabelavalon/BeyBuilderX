@@ -2607,8 +2607,9 @@ function applyAppearanceCss(layout, color) {
     if (!VALID_COLORS[color]) {
         color = "light";
     }
-    layoutThemeLink.href = "./layout-" + layout + ".css";
+    // color first, then layout - modern can override --color-border after tokens load
     colorThemeLink.href = "./color-" + color + ".css";
+    layoutThemeLink.href = "./layout-" + layout + ".css";
     layoutSelect.value = layout;
     colorSelect.value = color;
     var metaTheme = document.querySelector('meta[name="theme-color"]');
