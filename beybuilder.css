@@ -80,16 +80,6 @@ body {
     content: "-";
 }
 
-.panel-heading-bey1 {
-    border-left-width: 4px;
-    border-left-style: solid;
-}
-
-.panel-heading-bey2 {
-    border-left-width: 4px;
-    border-left-style: solid;
-}
-
 .bey-layout-row .panel {
     margin-bottom: 0;
 }

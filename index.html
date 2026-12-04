@@ -51,7 +51,7 @@
         <!-- Beyblade 1 -->
         <div class="col-12 col-sm-6 bey-selector-col">
         <section class="panel h-100">
-            <div class="panel-heading panel-heading-bey1" id="bey1-panel-heading">Beyblade 1</div>
+            <div class="panel-heading" id="bey1-panel-heading">Beyblade 1</div>
             <div class="panel-body">
                 <div class="parts-grid">
                     <div class="parts-row parts-row-core">
@@ -106,7 +106,7 @@
         <!-- Beyblade 2 -->
         <div class="col-12 col-sm-6 bey-selector-col">
         <section class="panel h-100">
-            <div class="panel-heading panel-heading-bey2" id="bey2-panel-heading">Beyblade 2</div>
+            <div class="panel-heading" id="bey2-panel-heading">Beyblade 2</div>
             <div class="panel-body">
                 <div class="parts-grid">
                     <div class="parts-row parts-row-core">
@@ -196,8 +196,8 @@
                         </div>
 
                         <div class="match-actions">
-                            <button class="btn btn-outline-secondary" title="Draw" aria-label="Draw" onclick="choseWinnerDebounced(0, 'draw')">Draw</button>
-                            <button class="btn btn-outline-secondary btn-icon" title="Undo last round" aria-label="Undo last round" onclick="undoDebounced()">&#8630;</button>
+                            <button class="btn btn-primary btn-win" title="Draw" aria-label="Draw" onclick="choseWinnerDebounced(0, 'draw')">Draw</button>
+                            <button class="btn btn-primary btn-win" title="Undo last round" aria-label="Undo last round" onclick="undoDebounced()">Undo</button>
                         </div>
 
                         <p class="match-log" id="winnerLog"></p>
