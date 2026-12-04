@@ -22,13 +22,6 @@
     --color-accent-bey2: var(--bs-danger);
 }
 
-.panel-heading-bey1 {
-    border-left-color: var(--color-accent-bey1);
-}
-
-.panel-heading-bey2 {
-    border-left-color: var(--color-accent-bey2);
-}
 
 .panel,
 .panel-heading,

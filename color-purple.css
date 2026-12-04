@@ -56,14 +56,6 @@
     --color-accent-bey2: #9857c2;
 }
 
-.panel-heading-bey1 {
-    border-left-color: var(--color-accent-bey1);
-}
-
-.panel-heading-bey2 {
-    border-left-color: var(--color-accent-bey2);
-}
-
 html {
     background-color: var(--color-bg);
 }

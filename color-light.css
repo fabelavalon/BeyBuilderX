@@ -4,7 +4,7 @@
     --color-bg: #eef1f6;
     --color-surface: #ffffff;
     --color-surface-alt: #f6f8fb;
-    --color-border: #d4dae3;
+    --color-border: #d4dae3;/*00; /* transparent, no border */
     --color-border-strong: #b8c0cc;
 
     --color-text: #1c2333;
@@ -56,13 +56,6 @@
     --color-accent-bey2: #c0392b;
 }
 
-.panel-heading-bey1 {
-    border-left-color: var(--color-accent-bey1);
-}
-
-.panel-heading-bey2 {
-    border-left-color: var(--color-accent-bey2);
-}
 
 html {
     background-color: var(--color-bg);
