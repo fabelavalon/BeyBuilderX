@@ -2305,9 +2305,9 @@ function fillMatchupHist(history){
     cellVS.innerHTML = history.bey1.name+"<br>vs<br>"+history.bey2.name + stadiumNameHtml;
     cell1.innerHTML = history.bey1.name;
     cell3.innerHTML = history.bey2.name;
-    cell4.innerHTML = scores.wko + "/" + scores.lko;
-    cell5.innerHTML = scores.wso + "/" + scores.lso;
-    cell6.innerHTML = scores.wbst + "/" + scores.lbst;
+    cell4.innerHTML = scores.wso + "/" + scores.lso;
+    cell5.innerHTML = scores.wbst + "/" + scores.lbst;
+    cell6.innerHTML = scores.wko + "/" + scores.lko;
     cell7.innerHTML = scores.wx + "/" + scores.lx;
     cell8.innerHTML = scores.draws;
 }
