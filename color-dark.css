@@ -96,7 +96,7 @@ header {
 .header-logo {
     filter: 
         /* wide dim glow */
-        drop-shadow(0 0 30px rgba(255, 255, 255, 0.7))
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.7))
         /* highlight */
         /* drop-shadow(0 0 3px white) */
     ;
