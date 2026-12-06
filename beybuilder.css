@@ -158,14 +158,6 @@ header {
     margin-top: 0.75rem;
 }
 
-.bey-match-meta {
-    text-align: center;
-    font-size: 0.8rem;
-    margin: 0.35rem 0 0;
-    color: var(--color-text-muted);
-    min-height: 1.2em;
-}
-
 /* ---- match section ---- */
 
 .select-basic {

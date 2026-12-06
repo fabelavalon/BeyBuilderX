@@ -70,7 +70,6 @@ body {
     color: var(--color-text-muted) !important;
 }
 
-.bey-match-meta,
 .settings-row-desc {
     color: var(--color-text-muted);
 }
