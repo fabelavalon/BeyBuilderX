@@ -72,9 +72,6 @@ var bey1WinTitle = document.getElementById("bey1-button-title");
 var bey2WinTitle = document.getElementById("bey2-button-title");
 var bey1PanelHeading = document.getElementById("bey1-panel-heading");
 var bey2PanelHeading = document.getElementById("bey2-panel-heading");
-var bey1MatchMeta = document.getElementById("bey1MatchMeta");
-var bey2MatchMeta = document.getElementById("bey2MatchMeta");
-
 // HTML IDs for part selectors on main screen and parts records
 var dropdownIDs = {
     1: { "bitChip":"bey1BitChip", "overBlade":"bey1OverBlade", "blade":"bey1Blade", "assistBlade":"bey1AssistBlade", "ratchet":"bey1Rachet", "bit":"bey1Bit" },
@@ -215,106 +212,6 @@ function updateBeyPanelHeading(whichBey, name) {
     }
 }
 
-function totalRoundsFromBuild(build) {
-    if (!build) {
-        return 0;
-    }
-    return (build.winsSO || 0) + (build.loseSO || 0) +
-           (build.winsBst || 0) + (build.loseBst || 0) +
-           (build.winsKO || 0) + (build.loseKO || 0) +
-           (build.winsX || 0) + (build.loseX || 0) +
-           (build.draws || 0);
-}
-
-function formatBeyMatchMeta(totalRounds) {
-    if (totalRounds === 0) {
-        return "New build";
-    }
-    var label = totalRounds === 1 ? "round" : "rounds";
-    return "Known build · " + totalRounds + " " + label;
-}
-
-function setBeyMatchMeta(whichBey, text) {
-    var el = whichBey === 1 ? bey1MatchMeta : bey2MatchMeta;
-    if (el) {
-        el.textContent = text || "";
-    }
-}
-
-function buildBeyFromDropdowns(whichBey) {
-    var ids = dropdownIDs[whichBey];
-    if (!ids) {
-        return null;
-    }
-
-    var bladeVal = document.getElementById(ids.blade).value;
-    if (bladeVal === "random") {
-        return null;
-    }
-    var blade = allBlades[parseInt(bladeVal)].id;
-    var system = allBlades[blade].system;
-
-    var bitVal = document.getElementById(ids.bit).value;
-    if (bitVal === "random") {
-        return null;
-    }
-    var bit = allBits[parseInt(bitVal)].id;
-
-    var rachet = -1;
-    if (system !== "UX2" && allBits[bit].type !== "ratchetBit") {
-        var ratchetVal = document.getElementById(ids.ratchet).value;
-        if (ratchetVal === "random") {
-            return null;
-        }
-        rachet = allRachets[parseInt(ratchetVal)].id;
-    }
-
-    var bitChip = -1;
-    var over = -1;
-    var assist = -1;
-    if (system === "CX" || system === "CX2") {
-        var bitChipVal = document.getElementById(ids.bitChip).value;
-        if (bitChipVal === "random") {
-            return null;
-        }
-        bitChip = allBitChips[parseInt(bitChipVal)].id;
-
-        var assistVal = document.getElementById(ids.assistBlade).value;
-        if (assistVal === "random") {
-            return null;
-        }
-        assist = allAssists[parseInt(assistVal)].id;
-    }
-    if (system === "CX2") {
-        var overVal = document.getElementById(ids.overBlade).value;
-        if (overVal === "random") {
-            return null;
-        }
-        over = allOverBlades[parseInt(overVal)].id;
-    }
-
-    return new BeyBlade(bitChip, over, blade, assist, rachet, bit);
-}
-
-function previewBeyMatchMeta(whichBey) {
-    if (whichBey !== 1 && whichBey !== 2) {
-        return;
-    }
-    var bey = buildBeyFromDropdowns(whichBey);
-    if (!bey) {
-        setBeyMatchMeta(whichBey, "");
-        return;
-    }
-    var dbId = BeyBlade.fromBuild(bey).getDbId();
-    beyBladeDBX.get(dbId, function(err, doc) {
-        if (!err && doc && doc.build) {
-            setBeyMatchMeta(whichBey, formatBeyMatchMeta(totalRoundsFromBuild(doc.build)));
-        } else {
-            setBeyMatchMeta(whichBey, "New build");
-        }
-    });
-}
-
 function recomputeBeyPartsLayout(whichBey) {
     if (whichBey !== 1 && whichBey !== 2) {
         return;
@@ -349,20 +246,6 @@ function recomputeBeyPartsLayout(whichBey) {
     cxSection.classList.toggle("hidden", !showCx);
     overCell.classList.toggle("hidden", !showOver);
     ratchetCell.classList.toggle("hidden", !showRatchet);
-}
-
-function beyPartSelectListener() {
-    [1, 2].forEach(function(whichBey) {
-        var ids = dropdownIDs[whichBey];
-        Object.keys(ids).forEach(function(partKey) {
-            var el = document.getElementById(ids[partKey]);
-            if (el) {
-                el.addEventListener("change", function() {
-                    previewBeyMatchMeta(whichBey);
-                });
-            }
-        });
-    });
 }
 
 function partsRecordsAllNone(bitChip1, over1, blade1, assist1, rachet1, bit1, bitChip2, over2, blade2, assist2, rachet2, bit2) {
@@ -704,7 +587,6 @@ function main(){
     if (dbCopyStatsBtn) {
         dbCopyStatsBtn.innerHTML = ICON_COPY;
     }
-    beyPartSelectListener();
     partsRecordsSelectListener();
     updatePartsRecordsPreview();
 };
@@ -1492,7 +1374,6 @@ function showBeybladeStats(bey, whichBey) {
         bey1X.textContent = "";
         bey1Draw.textContent = "";
 
-        setBeyMatchMeta(1, "");
         updateBeyPanelHeading(1, null);
         updateBeyPanelHeading(2, null);
 
@@ -1503,8 +1384,6 @@ function showBeybladeStats(bey, whichBey) {
         bey2KO.textContent = "";
         bey2X.textContent = "";
         bey2Draw.textContent = "";
-
-        setBeyMatchMeta(2, "");
 
         return;
     }
@@ -1526,7 +1405,6 @@ function showBeybladeStats(bey, whichBey) {
                     bey1KO.textContent = "Over Win/Loss: " + doc.build.winsKO + " / " + doc.build.loseKO;
                     bey1X.textContent = "Xtreme Win/Loss: " + doc.build.winsX + " / " + doc.build.loseX;
                     bey1Draw.textContent = "Draws: " + doc.build.draws;
-                    setBeyMatchMeta(1, formatBeyMatchMeta(totalRoundsFromBuild(doc.build)));
                 }
                 else {
                     //console.log(err);
@@ -1544,7 +1422,6 @@ function showBeybladeStats(bey, whichBey) {
                     bey2KO.textContent = "Over Win/Loss: " + doc.build.winsKO + " / " + doc.build.loseKO;
                     bey2X.textContent = "Xtreme Win/Loss: " + doc.build.winsX + " / " + doc.build.loseX;
                     bey2Draw.textContent = "Draws: " + doc.build.draws;
-                    setBeyMatchMeta(2, formatBeyMatchMeta(totalRoundsFromBuild(doc.build)));
                 }
                 else{
                     //console.log(err);
@@ -2540,7 +2417,6 @@ function disableDropdowns(partType, selection, whichBey){
     }
 
     recomputeBeyPartsLayout(whichBey);
-    previewBeyMatchMeta(whichBey);
 }
 
 // quick spin animation
