@@ -71,14 +71,21 @@ header {
 }
 
 .panel-details > summary::after {
-    content: "+";
     float: right;
-    font-weight: 400;
-    opacity: 0.6;
+    opacity: 0.8;
+    /* draw V shape using borders */
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    width: 0.5em;
+    height: 0.5em;
+    content: "";
+    /* translate to rotate about the center of the chevron */
+    transform: translate(0px, 0.4rem) rotate(45deg);
+    transition: transform 0.2s ease;
 }
 
 .panel-details[open] > summary::after {
-    content: "-";
+    transform: translate(0px, 0.6rem) rotate(-135deg);
 }
 
 .bey-layout-row .panel {
