@@ -93,6 +93,20 @@ footer,
     background-color: var(--color-header-bg);
 }
 
+.header-logo {
+    filter: 
+        /* wide dim glow */
+        drop-shadow(0 0 30px rgba(255, 255, 255, 0.7))
+        /* highlight */
+        /* drop-shadow(0 0 3px white) */
+    ;
+}
+.header-version {
+    z-index: 2; /* above logo glow */
+    position: relative;
+}
+
+
 footer {
     background-color: var(--color-footer-bg);
     border-color: var(--color-border) !important;
