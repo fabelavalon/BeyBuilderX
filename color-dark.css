@@ -75,13 +75,8 @@ body {
     color: var(--color-text-muted);
 }
 
-.app-header,
-footer,
 .panel,
-.modal-content,
-.stat-panel,
-.form-control,
-.select-list {
+.modal-content {
     background-color: var(--color-surface);
 }
 
@@ -89,8 +84,13 @@ footer,
     background-color: var(--color-stat-bg);
 }
 
-.app-header {
+header {
     background-color: var(--color-header-bg);
+}
+
+.app-main{
+    /* cover logo glow */
+    background-color: var(--color-bg);
 }
 
 .header-logo {

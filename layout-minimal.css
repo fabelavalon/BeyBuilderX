@@ -26,10 +26,14 @@ body {
     padding: 0;
 }
 
-.app-header {
+header {
     padding: 0.25rem 0.5rem;
     box-shadow: none;
     border-bottom: 1px solid var(--color-border);
+}
+
+.header-logo {
+    margin-top: -20px;
 }
 
 footer {
