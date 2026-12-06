@@ -19,9 +19,13 @@
     padding: 1rem 1rem 2rem;
 }
 
-.app-header {
+header {
     padding: 0.5rem 1rem;
     box-shadow: var(--shadow-header, none);
+}
+
+.header-logo {
+    margin-top: -20px;
 }
 
 footer {
