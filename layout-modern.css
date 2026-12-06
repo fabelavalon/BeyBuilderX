@@ -20,12 +20,12 @@
 }
 
 header {
-    padding: 0.5rem 1rem;
+    padding: 0.25rem 0.5rem;
     box-shadow: var(--shadow-header, none);
 }
 
 .header-logo {
-    margin-top: -20px;
+    margin-top: -11px;
 }
 
 footer {
