@@ -475,6 +475,10 @@ header {
     width: 100%;
 }
 
+.roster-search::placeholder {
+    color: var(--color-text-muted);
+}
+
 .roster-list {
     flex: 1;
     width: 100%;
