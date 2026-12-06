@@ -2571,20 +2571,19 @@ var LEGACY_THEME_MIGRATION = {
     "dark": { layout: "modern", color: "dark" },
     "dark-purple": { layout: "minimal", color: "purple" },
     "light-plain": { layout: "minimal", color: "light" },
-    "none": { layout: "modern", color: "none" },
+    "none": { layout: "modern", color: "light" },
     "default": { layout: "modern", color: "light" },
     "wbo": { layout: "modern", color: "light" },
     "grey": { layout: "modern", color: "dark" }
 };
 
 var VALID_LAYOUTS = { modern: true, minimal: true };
-var VALID_COLORS = { light: true, dark: true, purple: true, none: true };
+var VALID_COLORS = { light: true, dark: true, purple: true };
 
 var COLOR_META = {
     light: "#4f5fd0",
     dark: "#1a1d27",
     purple: "#20083a",
-    none: "#0d6efd"
 };
 
 function normalizeAppearance(doc) {
