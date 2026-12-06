@@ -291,6 +291,18 @@ header a:hover, header a {
 
 /* ---- match section ---- */
 
+/* overlay spinner while automatic DB migration runs */
+.db-select-migration-spinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    z-index: 2;
+    pointer-events: all;
+}
+
 #vsContainer {
     visibility: hidden;
     display: none;
@@ -517,6 +529,7 @@ header a:hover, header a {
 }
 
 .roster-list-wrap {
+    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -875,7 +888,9 @@ footer .nav-link {
 .spinme {
     animation: bigspin 1s 1;
 }
-
+.spinme-loop {
+    animation: bigspin 1s linear infinite;
+}
 @keyframes bigspin {
     100% {
         transform: rotate(1440deg);

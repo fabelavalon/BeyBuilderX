@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <!--*============================================================*
-    *BeyBuilder X v1.5 for Beyblade X                            *
+    *BeyBuilder X v2.0 for Beyblade X                            *
     *Author: Fabel                                               *
     *Copyright 2023-2026                                         *
     *============================================================*-->
@@ -9,7 +9,7 @@
 <html lang="en">
 
 <head>
-    <title>BeyBuilder X v1.5</title>
+    <title>BeyBuilder X v2.0</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Beyblade X score tracker">
@@ -42,7 +42,7 @@
 
     <header>
         <img src="./images/BeyBuilder_Logo2.png" class="header-logo" alt="BeyBuilder X logo" />
-        <span class="header-version">v1.5</span>
+        <span class="header-version">v2.0</span>
         <a class="header-kofi" href="https://ko-fi.com/fabeldbeyblades" target="_blank" rel="noopener noreferrer" aria-label="Support me on Ko-fi">
             <img src="./images/kofi_symbol.png" alt="" />
             <span>Support me on Ko-fi</span>
@@ -291,6 +291,11 @@
                             <label class="visually-hidden" for="rosterSearch">Search roster</label>
                             <input type="search" id="rosterSearch" class="form-control roster-search" placeholder="Search roster..." autocomplete="off" enterkeyhint="search">
                             <select id="dbSelectList" class="select-list roster-list" size="8" onchange="setDbBey()"></select>
+                            <div id="dbSelectMigrationSpinner" class="db-select-migration-spinner d-none" aria-live="polite">
+                                <div class="spinner-border" role="status">
+                                    <span class="visually-hidden">Updating database...</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="hidden" id="dbBeySpace">
@@ -423,7 +428,10 @@
                 </div>
                 <div class="parts-records-actions d-grid col-md-6 col-lg-5 mx-auto">
                     <p class="parts-records-preview" id="partsRecordsPreview" aria-live="polite">Pick parts above to compare</p>
-                    <button type="button" id="partsRecordsLookupBtn" class="btn btn-primary" disabled>Show Part Stats</button>
+                    <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+                        <button type="button" id="partsRecordsLookupBtn" class="btn btn-primary" disabled>Show Part Stats</button>
+                        <select id="partsRecordsStadiumFilter" class="select-basic form-select w-auto" aria-label="Parts records stadium filter"></select>
+                    </div>
                 </div>
                 <div class="parts-records-results parts-records-results--empty" id="matchupHolder">
                     <table class="wide" id="matchupHistStatsTable" style="display:none">
@@ -676,7 +684,10 @@
                                 <p class="settings-backup-detail"><strong>When:</strong> <span id="migrationBackupCreatedAt"></span></p>
                                 <p class="settings-backup-detail"><strong>Why:</strong> <span id="migrationBackupInfo"></span></p>
                             </div>
-                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="restoreMigrationBackupFromSettings()">Restore backup</button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportBackup()">Export backup</button>
+                                <button type="button" class="btn btn-outline-danger btn-sm" onclick="restoreMigrationBackupFromSettings()">Restore backup</button>
+                            </div>
                         </div>
                     </div>
 
@@ -696,6 +707,25 @@
     </div>
 
     <!-- error message modal -->
+    <div class="modal fade" id="migrationFailureModal" tabindex="-1" aria-labelledby="migrationFailureLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="migrationFailureLabel">Database update failed</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <span id="migrationFailureMsg"></span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="exportBackup()">Export backup</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="openSettings()">Open Settings</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -732,7 +762,8 @@
     <script src="./migrations/backup.js"></script>
     <script src="./migrations/migrate.js"></script>
     <script src="./migrations/versions/001_stadium_vs_records.js"></script>
-    <script src="./main.js?v3"></script>
+    <script src="./migrations/versions/002_full_bit_names.js"></script>
+    <script src="./main.js?v5"></script>
 
 </body>
 

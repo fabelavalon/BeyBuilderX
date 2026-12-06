@@ -1,5 +1,5 @@
 /*==========================================================*
- * BeyBuilder v1.5 for Beyblade X                           *
+ * BeyBuilder v2.0 for Beyblade X                           *
  * Author: Fabel                                            *
  * Copyright 2023-2026                                      *
  *==========================================================*/
@@ -9,8 +9,9 @@ var beyBladeDBX = new PouchDB("BeyBladesX");
 var recordsDBX = new PouchDB("RecordX");
 var settings = new PouchDB("settings");
 
-// set true when runMigrations creates a pre-upgrade backup (for error messaging)
+// set when runMigrations saves or restores the rolling backup (for error messaging)
 var migrationBackupWasCreated = false;
+var migrationBackupWasRestored = false;
 
 //import the parts lists
 var allBitChips = bitChips;
@@ -83,6 +84,7 @@ var dropdownIDs = {
 //...for the dbList
 var selectedBey = document.getElementById("dbSelectList");
 const dbSelectList = document.getElementById("dbSelectList");
+const dbSelectMigrationSpinner = document.getElementById("dbSelectMigrationSpinner");
 const rosterSearch = document.getElementById("rosterSearch");
 let rosterCache = [];
 
@@ -153,9 +155,11 @@ var colorThemeLink = document.getElementById("colorTheme");
 // checkbox to enable OBS overlay button
 const enableOverlayBtnsCheckbox = document.getElementById("enableOverlayBtnsCheckbox");
 
-// error modal
+// error / migration failure modals
 const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
 const errorModalMsg = document.getElementById("errorMsg");
+const migrationFailureModal = new bootstrap.Modal(document.getElementById('migrationFailureModal'));
+const migrationFailureModalMsg = document.getElementById("migrationFailureMsg");
 
 //everything else
 var error = document.getElementById("error");
@@ -171,6 +175,7 @@ var matchupHistStatsTable = document.getElementById("matchupHistStatsTable");
 var matchupStatsBeyTitle = document.getElementById("matchupStatsBeyTitle");
 var matchupHistCopyButton = document.getElementById("copyHistToClip");
 var matchupHistStadiumFilter = document.getElementById("matchupHistStadiumFilter");
+var partsRecordsStadiumFilter = document.getElementById("partsRecordsStadiumFilter");
 var clearHistButton = document.getElementById("clearHist");
 // window object for OBS overlay
 var scoreOverlayWindow = null;
@@ -581,6 +586,8 @@ function main(){
     populateStadiumSelector();
     populateMatchupHistStadiumFilter();
     matchupHistStadiumFilterListener();
+    populateStadiumFilterSelect(partsRecordsStadiumFilter);
+    partsRecordsStadiumFilterListener();
     loadOverlaySetting();
     overlaySettingListener();
     importDbSetup();
@@ -2051,6 +2058,10 @@ function populateMatchHistUser2(bitChip1, over1, blade1, assist1, rachet1, bit1,
         return;
     }
 
+    var stadiumFilterId = (partsRecordsStadiumFilter && partsRecordsStadiumFilter.value)
+        ? partsRecordsStadiumFilter.value
+        : "all";
+
     setPartsRecordsResultsVisible(true);
     primeMatchupHistStatsTable();
     primeMatchupHistTable();
@@ -2060,7 +2071,8 @@ function populateMatchHistUser2(bitChip1, over1, blade1, assist1, rachet1, bit1,
         // partsFilter1/partsFilter2 can match either bey slot; orientVsRecordForPartsQuery flips as needed
         var matches = allMatches.rows
             .filter(function (row) {
-                return row.doc && row.doc.type === "vsRecord" && row.doc.bey1 && row.doc.bey2;
+                return row.doc && row.doc.type === "vsRecord" && row.doc.bey1 && row.doc.bey2
+                    && (stadiumFilterId === "all" || row.doc.stadiumId === stadiumFilterId);
             })
             .map(function (row) {
                 var oriented = orientVsRecordForPartsQuery(
@@ -2615,6 +2627,43 @@ function populateStadiumSelector() {
     stadiumSelector.value = getSelectedStadiumId();
 }
 
+
+function populateStadiumFilterSelect(selectEl) {
+    if (!selectEl) {
+        return;
+    }
+    var selected = selectEl.value || "all";
+    selectEl.innerHTML = "";
+    var allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "All stadiums";
+    selectEl.appendChild(allOpt);
+    for (var i = 0; i < stadiums.length; i++) {
+        var opt = document.createElement("option");
+        opt.value = stadiums[i].id;
+        opt.textContent = stadiums[i].name;
+        selectEl.appendChild(opt);
+    }
+    selectEl.value = selected;
+}
+
+function partsRecordsStadiumFilterListener() {
+    if (!partsRecordsStadiumFilter) {
+        return;
+    }
+    partsRecordsStadiumFilter.addEventListener("change", function () {
+        if (!partsRecordsLookupBtn || partsRecordsLookupBtn.disabled) {
+            return;
+        }
+        populateMatchHistUser2(
+            bitChipDropdown1.value, overBladeDropdown1.value, bladeDropdown1.value,
+            assistBladeDropdown1.value, rachetDropdown1.value, bitDropdown1.value,
+            bitChipDropdown2.value, overBladeDropdown2.value, bladeDropdown2.value,
+            assistBladeDropdown2.value, rachetDropdown2.value, bitDropdown2.value
+        );
+    });
+}
+
 function populateMatchupHistStadiumFilter() {
     if (!matchupHistStadiumFilter) {
         return;
@@ -2795,6 +2844,40 @@ async function exportDb() {
     URL.revokeObjectURL(url);
 }
 
+
+async function exportBackup() {
+    try {
+        var exportData = await getBackupExportData();
+        var now = new Date();
+        var dateString = now
+            .toLocaleString('sv-SE', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            })
+            .replace(/[:.]/g, '-')
+            .replace(" ", "_")
+            .slice(0, 16);
+        var exportFilename = "beybuilderX-backup-" + dateString + ".json";
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const tmpElement = document.createElement("a");
+        tmpElement.href = url;
+        tmpElement.download = exportFilename;
+        document.body.appendChild(tmpElement);
+        tmpElement.click();
+        document.body.removeChild(tmpElement);
+        URL.revokeObjectURL(url);
+    } catch (error) {
+        console.error("Export backup failed:", error);
+        showErrorModal("Could not export backup data.<p></p>" + (error && error.message ? error.message : error));
+    }
+}
+
 /* score-board popup window for OBS overlay
 */
 //function createBrowserPopup() {
@@ -2851,7 +2934,7 @@ async function updateMigrationBackupSettings() {
         return;
     }
 
-    var backupInfo = await getMigrationBackupInfo();
+    var backupInfo = await getBackupInfo();
     section.classList.toggle("d-none", !backupInfo);
     if (!backupInfo) {
         return;
@@ -2864,7 +2947,7 @@ async function updateMigrationBackupSettings() {
 }
 
 async function restoreMigrationBackupFromSettings() {
-    var backupInfo = await getMigrationBackupInfo();
+    var backupInfo = await getBackupInfo();
     var createdAtLabel = backupInfo ? backupInfo.createdAtLabel : "unknown time";
     restoreBackupConfirmMsg.textContent = "Restore the automatic backup from " + createdAtLabel + "? This will replace your current database.";
     settingsModal.hide();
@@ -2873,7 +2956,7 @@ async function restoreMigrationBackupFromSettings() {
 
 async function confirmRestoreMigrationBackup() {
     try {
-        var dbs = await restoreMigrationBackup();
+        var dbs = await restoreBackup();
         assignDatabaseGlobals(dbs);
         showBeyblades();
         clearDbStats();
@@ -2897,7 +2980,7 @@ async function migrationCreateBackup(context, meta) {
         return false;
     }
 
-    await saveMigrationBackup({
+    await saveBackup({
         beyBladeDBX: context.beyBladeDBX,
         recordsDBX: context.recordsDBX,
         settings: context.settings
@@ -2907,11 +2990,12 @@ async function migrationCreateBackup(context, meta) {
 }
 
 async function migrationRestoreBackup(context) {
-    var dbs = await restoreMigrationBackup();
+    var dbs = await restoreBackup();
     assignDatabaseGlobals(dbs);
     context.beyBladeDBX = dbs.beyBladeDBX;
     context.recordsDBX = dbs.recordsDBX;
     context.settings = dbs.settings;
+    migrationBackupWasRestored = true;
 }
 
 
@@ -2938,7 +3022,7 @@ async function importDatabase() {
 
             if (await databasesHaveUserData({ beyBladeDBX, recordsDBX, settings })) {
                 var versionDoc = await getDbVersionDoc(settings);
-                await saveMigrationBackup({
+                await saveBackup({
                     beyBladeDBX: beyBladeDBX,
                     recordsDBX: recordsDBX,
                     settings: settings
@@ -2965,13 +3049,10 @@ async function importDatabase() {
             console.log("Database imported successfully");
 
             // Upgrade imported dump to current schema
-            await runMigrations({
-                settings: settings,
-                recordsDBX: recordsDBX,
-                beyBladeDBX: beyBladeDBX,
-                createBackup: migrationCreateBackup,
-                restoreBackup: migrationRestoreBackup
-            });
+            await runMigrations(
+                { settings: settings, recordsDBX: recordsDBX, beyBladeDBX: beyBladeDBX },
+                { createBackup: migrationCreateBackup, restoreBackup: migrationRestoreBackup }
+            );
 
             // refresh UI
             showBeyblades();
@@ -2988,7 +3069,7 @@ async function importDatabase() {
             console.error("Error importing database:", error);
             if (importBackupCreated) {
                 try {
-                    var restored = await restoreMigrationBackup();
+                    var restored = await restoreBackup();
                     assignDatabaseGlobals(restored);
                 } catch (restoreError) {
                     console.error("Import restore failed:", restoreError);
@@ -3028,12 +3109,18 @@ async function showErrorModal(errMsg){
 }
 
 function buildMigrationFailureMessage(err, dataRestored) {
-    var msg = "Update failed. Export NOW and send a bug report.";
+    var msg = "Export your backup data and send the file with a bug report before using the app.";
     if (dataRestored) {
-        msg += "<p></p>Your data was put back from the automatic backup.";
+        msg += "<p></p>Your live database was put back from the backup.";
+        msg += " Use <strong>Export backup</strong> to download the copy from before the failed update.";
     }
     msg += "<p></p>" + (err && err.message ? err.message : err);
     return msg;
+}
+
+function showMigrationFailureModal(err, dataRestored) {
+    migrationFailureModalMsg.innerHTML = buildMigrationFailureMessage(err, dataRestored);
+    migrationFailureModal.show();
 }
 
 
@@ -3043,17 +3130,27 @@ function buildMigrationFailureMessage(err, dataRestored) {
  */
 async function startApp() {
     migrationBackupWasCreated = false;
+    migrationBackupWasRestored = false;
     try {
-        await runMigrations({
-            settings: settings,
-            recordsDBX: recordsDBX,
-            beyBladeDBX: beyBladeDBX,
-            createBackup: migrationCreateBackup,
-            restoreBackup: migrationRestoreBackup
-        });
+        await runMigrations(
+            { settings: settings, recordsDBX: recordsDBX, beyBladeDBX: beyBladeDBX },
+            {
+                createBackup: migrationCreateBackup,
+                restoreBackup: migrationRestoreBackup,
+                onUpgradeStart: function () {
+                    if (dbSelectMigrationSpinner) {
+                        dbSelectMigrationSpinner.classList.remove("d-none");
+                    }
+                }
+            }
+        );
     } catch (err) {
         console.error("DB migration failed:", err);
-        showErrorModal(buildMigrationFailureMessage(err, migrationBackupWasCreated));
+        showMigrationFailureModal(err, migrationBackupWasRestored || migrationBackupWasCreated);
+    } finally {
+        if (dbSelectMigrationSpinner) {
+            dbSelectMigrationSpinner.classList.add("d-none");
+        }
     }
     main();
 }
