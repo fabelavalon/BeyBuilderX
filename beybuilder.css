@@ -38,12 +38,54 @@ header {
     position: absolute;
     top: 0.5rem;
     right: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    width: 34px;
+    padding: 6px 8px 6px 8px;
+    border-radius: 8px;
+    background-color: unset;
+    color: var(--color-text);
+    white-space: nowrap; /* prevent wrapping during transition */
+    transition: width 333ms ease, background-color 333ms ease, box-shadow 333ms ease;
+}
+
+
+header a:hover, header a { 
+    /* ko-fi link */
+    color: unset;
+    text-decoration: none;
+}
+
+.header-kofi:hover,
+.header-kofi:focus-visible {
+    /* firefox calcs width differently or something, need 5 extra pixels */
+    width: 190px;
+    background-color: var(--color-surface-alt);
+}
+
+.header-kofi:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
 .header-kofi img {
+    flex: 0 0 24px;
     width: 24px;
     height: 24px;
     object-fit: contain;
+}
+
+.header-kofi span {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 333ms ease, opacity 333ms ease;
+}
+
+.header-kofi:hover span,
+.header-kofi:focus-visible span {
+    max-width: 145px;
+    opacity: 1;
 }
 
 .header-version {
