@@ -23,6 +23,7 @@ body {
 /* ---- header ---- */
 
 header {
+    position: relative;
     text-align: center;
 }
 
@@ -31,6 +32,18 @@ header {
     max-height: 120px;
     max-width: min(100%, 420px);
     vertical-align: middle;
+}
+
+.header-kofi {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+}
+
+.header-kofi img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
 }
 
 .header-version {
