@@ -2462,15 +2462,16 @@ var LEGACY_THEME_MIGRATION = {
     "none": { layout: "modern", color: "light" },
     "default": { layout: "modern", color: "light" },
     "wbo": { layout: "modern", color: "light" },
-    "grey": { layout: "modern", color: "dark" }
+    "grey": { layout: "modern", color: "grey" }
 };
 
 var VALID_LAYOUTS = { modern: true, minimal: true };
-var VALID_COLORS = { light: true, dark: true, purple: true };
+var VALID_COLORS = { light: true, dark: true, grey: true, purple: true };
 
 var COLOR_META = {
     light: "#4f5fd0",
     dark: "#1a1d27",
+    grey: "#434343",
     purple: "#20083a",
 };
 
