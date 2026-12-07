@@ -182,7 +182,7 @@ var blades = [
     {"name":"Clamp Crab",        "spin":"right", "system":"BX",  "weight":27.62, "height":0, "abbv":"CrCl",  "wins":0, "losses":0, "draws":0, "id":125}, 
     {"name":"Shatter Horus",     "spin":"right", "system":"BX2", "weight":32.92, "height":0, "abbv":"HrSh",  "wins":0, "losses":0, "draws":0, "id":126}, 
     {"name":"Seize Jaguar",      "spin":"right", "system":"UX2", "weight":39.44, "height":0, "abbv":"JgSz",  "wins":0, "losses":0, "draws":0, "id":127}, 
-    {"name":"SeigSuperion",      "spin":"right", "system":"BX2", "weight":40.00, "height":0, "abbv":"SgSp",  "wins":0, "losses":0, "draws":0, "id":128}, 
+    {"name":"SiegSuperion",      "spin":"right", "system":"BX2", "weight":40.00, "height":0, "abbv":"SgSp",  "wins":0, "losses":0, "draws":0, "id":128}, 
     {"name":"Hurricane",         "spin":"right", "system":"CX2", "weight":24.32, "height":0, "abbv":"Hr",    "wins":0, "losses":0, "draws":0, "id":129}, 
     {"name":"Hulk",              "spin":"right", "system":"BX",  "weight":33.00, "height":0, "abbv":"Hl",    "wins":0, "losses":0, "draws":0, "id":130}, 
     {"name":"Tread",             "spin":"right", "system":"CX2", "weight":29.97, "height":0, "abbv":"Tr",    "wins":0, "losses":0, "draws":0, "id":131}, 
