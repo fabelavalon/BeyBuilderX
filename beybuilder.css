@@ -1,83 +1,300 @@
 /*=========================================================*
- *BeyBuilder X v2.0 for Beyblade X                         *
+ *BeyBuilder X layout styles                               *
  *Author: Fabel                                            *
- *Copyright 2023-2025                                      *
+ *Copyright 2023-2026                                      *
  *=========================================================*/
 
-/* win buttons */
-.win-button-title{
-    width:auto;
+/* ---- base layout ---- */
+
+body {
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.app-main {
+    flex: 1;
+    width: 100%;
+    z-index: 2; /* above logo glow */
+}
+
+/* ---- header ---- */
+
+header {
+    position: relative;
     text-align: center;
 }
 
-/* VS record table */
-/* label on the left */
-.record-table-label{
-    width: 1%;
-    white-space: nowrap;
-    padding-left: 0.5em;
+.header-logo {
+    height: auto;
+    max-height: 120px;
+    max-width: min(100%, 420px);
+    vertical-align: middle;
 }
-/* a flexbox to hold spans aligned left and aligned right */
-#wins2Container {
+
+.header-kofi {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
     display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
-/* border is doubling-up when I put spans or divs inside td */
-#wins2Col {
-    border-top: none;
-    border-bottom: none;
-}
-#recordsSpace > table {
-    width:100%;
-}
-/* thick line under 1st and 3rd rows */
-#recordsSpace > table > tbody > tr:nth-child(1) {
-    border-bottom: 3px solid;
-}
-#recordsSpace > table > tbody > tr:nth-child(3) {
-    border-bottom: 3px solid;
+    gap: 0.5rem;
+    width: 34px;
+    padding: 6px 8px 6px 8px;
+    border-radius: 8px;
+    background-color: unset;
+    color: var(--color-text);
+    white-space: nowrap; /* prevent wrapping during transition */
+    transition: width 333ms ease, background-color 333ms ease, box-shadow 333ms ease;
 }
 
-#bey1StatsTable > tbody > tr:nth-child(1) > th { 
-    width: 100%
-}
-/* TODO: no border on this table */
-#bey1StatsTable{
-    border: none;
-    width: 100%;
-}
-/* child selector + override is not working as intended */
-#bey1StatsTable > tbody > tr { 
-    border: none;
-    border-top: 0px;
-    border-bottom: 0px;
+
+header a:hover, header a { 
+    /* ko-fi link */
+    color: unset;
+    text-decoration: none;
 }
 
-/*  line-break between spans */
-.blade-text {
-    white-space: nowrap;
+.header-kofi:hover,
+.header-kofi:focus-visible {
+    /* firefox calcs width differently or something, need 5 extra pixels */
+    width: 190px;
+    background-color: var(--color-surface-alt);
+}
+
+.header-kofi:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.header-kofi img {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.header-kofi span {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 333ms ease, opacity 333ms ease;
+}
+
+.header-kofi:hover span,
+.header-kofi:focus-visible span {
+    max-width: 145px;
+    opacity: 1;
+}
+
+.header-version {
     display: inline-block;
+    vertical-align: bottom;
+    margin-left: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.7;
 }
 
-/* styling for drop downs */
-.select-basic{
-    padding: 3px;
-    margin: 3px;
+/* ---- panels ---- */
+
+.panel {
+    border: 1px solid;
+    overflow: hidden;
 }
 
-.select-list{
-    padding: 3px;
-    margin: 3px;
+.panel-heading {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid;
+    text-transform: none;
 }
+
+.panel-details {
+    display: block;
+}
+
+.panel-details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.panel-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.panel-details > summary::after {
+    float: right;
+    opacity: 0.8;
+    /* draw V shape using borders */
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    width: 0.5em;
+    height: 0.5em;
+    content: "";
+    /* translate to rotate about the center of the chevron */
+    transform: translate(0px, 0.4rem) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.panel-details[open] > summary::after {
+    transform: translate(0px, 0.6rem) rotate(-135deg);
+}
+
+.bey-layout-row .panel {
+    margin-bottom: 0;
+}
+
+/* ---- bey part selectors ---- */
+
+.parts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.parts-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.parts-row-core .parts-cell,
+.parts-row-cx .parts-cell {
+    flex: 1 1 140px;
+    max-width: 220px;
+    min-width: 120px;
+}
+
+.parts-cx-section {
+    margin-top: 0.35rem;
+    padding-top: 0.5rem;
+}
+
+.parts-cx-section.hidden {
+    display: none;
+}
+
+.parts-cx-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: center;
+    margin: 0 0 0.35rem;
+    opacity: 0.6;
+}
+
+.parts-cell.hidden {
+    display: none;
+}
+
+.parts-cell {
+    flex: 1 1 140px;
+    max-width: 220px;
+    min-width: 120px;
+}
+
+.parts-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.15rem;
+    opacity: 0.75;
+    text-align: center;
+}
+
+.choose-bey-row {
+    margin-top: 0.75rem;
+}
+
+/* ---- match section ---- */
+
+.select-basic {
+    width: 100%;
+    padding: 0.35rem 0.5rem;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.875rem;
+}
+
+.select-list {
+    width: 100%;
+    padding: 0.35rem;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.875rem;
+}
+
+/* ---- buttons (layout) ---- */
+
+:root {
+    --btn-control-height: 2.25rem;
+}
+
+.btn,
+.btn-sm,
+.btn-primary,
+.btn-danger,
+.btn-success,
+.btn-warning,
+.btn-outline-secondary,
+.btn-outline-danger,
+.btn-outline-primary {
+    height: var(--btn-control-height);
+    min-height: var(--btn-control-height);
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-win {
+    width: 72px;
+    margin-bottom: 0.35rem;
+    padding: 0 0.4rem;
+}
+
+.btn-icon,
+.btn-icon.btn-sm {
+    width: var(--btn-control-height);
+    height: var(--btn-control-height);
+    min-height: var(--btn-control-height);
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+    margin: 0;
+}
+
+.btn-icon svg {
+    display: block;
+}
+
+.match-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+
+/* ---- match section ---- */
 
 /* overlay spinner while automatic DB migration runs */
 .db-select-migration-spinner {
     position: absolute;
-    /* match .select-list margin so overlay covers the select */
-    inset: 3px;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,95 +308,584 @@
     display: none;
 }
 
-/* styling for delete buttons */
-.btn-danger, .btn-warning {
-    padding: 4px;
-    margin: 3px;
+.stadium-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
 }
 
-/* styling for basic buttons */
-.btn-primary, .btn-success {
-    padding: 4px;
-    margin: 3px;
+.stadium-row label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
 }
 
-
-.hidden {
-    visibility: hidden;
+.stadium-row .select-basic {
+    flex: 1 1 180px;
+    max-width: 280px;
+    margin: 0;
 }
 
-/* vs win buttons */
-.btn-win {
-    width: 120px;
-    margin-bottom: 8px;
-}
-.btn-nowin {
-    width: 80px;
-    margin-bottom: 8px;
+.win-button-title {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    overflow: hidden;
 }
 
-/* Matchup History table */
-#matchupSpace, #totalsSpace {
+.win-buttons-col {
+    padding: 0 0.5rem;
+    min-width: 0;
+}
+
+.match-log {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+}
+
+.match-error {
+    text-align: center;
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+}
+
+/* ---- match panel / records table ---- */
+
+#vsContainer > .panel-body {
+    padding: 0;
+}
+
+/* g-3 negative margins overhang by 8px when panel-body padding is 0 */
+#vsContainer > .panel-body > .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#vsContainer > .panel-body > .row > [class*="col-"] {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#buttonContainer {
+    padding: 0.5rem;
+    min-width: 0;
+}
+
+#recordsSpace {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    height: stretch;
+    min-width: 0; /* bootstrap col: allow shrink below bey-name intrinsic width */
+}
+
+.records-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin: 0;
+}
+
+.records-actions .btn-icon {
+    width: var(--btn-control-height);
+    height: var(--btn-control-height);
+    flex: 0 0 auto;
+}
+
+#recordsSpace > .records-table {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    border-bottom: none;
+}
+
+.records-table {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+/* label | bey1 | vs | bey2 — bey cols share remaining space equally */
+#recordsSpace > .records-table .records-col-label {
+    width: 4.25rem;
+}
+
+#recordsSpace > .records-table .records-col-vs {
+    width: 1.75rem;
+}
+
+#recordsSpace > table td,
+#recordsSpace > table th,
+.records-table td,
+.records-table th {
+    padding: 0.3rem 0.35rem;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+}
+
+#recordsSpace > .records-table .records-actions-row > * {
+    border-bottom: none;
+    vertical-align: middle;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.record-table-label {
+    white-space: nowrap;
+    padding-left: 0.5em;
+    font-weight: 600;
+    text-align: end;
+}
+
+#recordsSpace > .records-table th[name="record1"],
+#recordsSpace > .records-table th[name="record2"] {
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+#recordsSpace > .records-table th[name="record1"] {
+    text-align: end;
+}
+
+#recordsSpace > .records-table th[name="record2"] {
+    text-align: start;
+}
+
+#recordsSpace > .records-table .records-vs,
+#recordsSpace > .records-table td:nth-child(3) {
+    text-align: center;
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
+}
+
+#recordsSpace > table > tbody > tr:nth-child(1),
+#recordsSpace > table > tbody > tr:nth-child(3) {
+    border-bottom-width: 3px;
+    border-bottom-style: solid;
+}
+
+#wins2Container {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    gap: 0.35rem;
+}
+
+#wins2Container [name="wins2"] {
+    flex: 0 0 auto;
+}
+
+#wins2Container [name="vsTotalRounds"] {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+#wins2Col {
+    border-top: none;
+    border-bottom: none;
+}
+
+/* ---- roster / database section ---- */
+
+.roster-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.roster-layout {
+    align-items: stretch;
+    min-height: 280px;
+}
+
+.roster-list-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.roster-list-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 280px;
+}
+
+.roster-search {
+    flex: 0 0 auto;
     width: 100%;
 }
-#matchupHistUser {
-    width: 100%;
-}
-#matchupHolder {
-    padding-top: 10px;
-}
-#matchupHistStatsTable {
-    width: 100%;
-}
-.part-history-vs {
-    width: 45%;
-}
-.wide {
-    width: 100%
+
+.roster-search::placeholder {
+    color: var(--color-text-muted);
 }
 
-/* settings modal */
-input[type='checkbox'] {
-    transform: scale(1.5);
-}
-#settings input[type='checkbox']{
-    margin-right: 24px;
+.roster-list {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    margin: 0;
 }
 
-/* make modal headers and footers sticky */
+#dbBeySpace {
+    min-width: 0;
+}
+
+.db-bey-card {
+    border: 1px solid;
+    height: 100%;
+}
+
+.db-bey-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.db-bey-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.db-bey-meta-sep {
+    margin: 0 0.35rem;
+}
+
+.db-bey-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 576px) {
+    .db-bey-summary {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.db-summary-tile {
+    border: 1px solid;
+    text-align: center;
+}
+
+.db-summary-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+    margin-bottom: 0.15rem;
+}
+
+.db-summary-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.db-finish-table {
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.875rem;
+    table-layout: fixed;
+}
+
+.db-finish-table .records-col-label {
+    width: 4.25rem;
+}
+
+.db-bey-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.db-bey-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.db-bey-actions-row .btn-sm {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.db-bey-actions-row .btn-icon {
+    flex: 0 0 auto;
+}
+
+#dbCopyStatsBtn {
+    margin-left: auto;
+}
+
+/* ---- modals ---- */
+
 .modal-header--sticky {
     position: sticky;
     top: 0;
     z-index: 1055;
-  }
-  
+}
+
 .modal-footer--sticky {
     position: sticky;
     bottom: 0;
-    z-index: 1055; 
+    z-index: 1055;
 }
 
-/* header */
-.header {
-    /* centering */
-    display: grid;
-    place-items: center;
-}
-.header-logo {
-    height: auto;
-    max-height: 225px;
-    margin-top: -45px;
-    max-width: 100%;
+.modal-footer {
+    font-size: 0.8rem;
 }
 
-/* page footer */
-
-footer {
-    padding-left: 4px;
-    padding-right: 2px;
+.modal-body label {
+    font-weight: 600;
+    font-size: 0.875rem;
 }
 
-/* spin animation */
+.modal-body input[type="number"] {
+    width: 100%;
+    max-width: 200px;
+    padding: 0.25rem 0.5rem;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.parts-records-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.parts-records-intro {
+    margin: 0;
+    font-size: 0.875rem;
+    opacity: 0.85;
+}
+
+.parts-records-heading {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.5rem;
+}
+
+.parts-records-note {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.parts-records-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.parts-records-grid .parts-label {
+    text-align: start;
+    margin-bottom: -0.15rem;
+}
+
+.parts-records-panel {
+    border: 1px solid;
+    font-size: 0.875rem;
+    height: 100%;
+}
+
+.parts-records-actions {
+    margin-top: 0.25rem;
+}
+
+.parts-records-preview {
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 0 0 0.35rem;
+    color: var(--color-text-muted);
+    min-height: 1.2em;
+}
+
+.parts-records-results--empty {
+    display: none;
+}
+
+#matchupHolder {
+    background-color: transparent;
+}
+
+#matchupHistStatsTable {
+    margin: 0.75rem 0;
+}
+
+/* ---- matchup history tables ---- */
+
+#matchupSpace,
+#totalsSpace,
+#matchupHistUser,
+#matchupHistStatsTable {
+    width: 100%;
+}
+
+/* subtle zebra rows — header stays on odd rows / dedicated header styles */
+.records-table > tbody > tr:nth-child(even):not(.records-actions-row),
+.records-table > tr:nth-child(even):not(.records-actions-row),
+#matchupHistUser > tbody > tr:nth-child(even),
+#matchupHistUser > tr:nth-child(even) {
+    background-color: var(--color-table-row-alt, rgba(0, 0, 0, 0.04));
+}
+
+.records-table > tbody > tr.records-actions-row,
+.records-table > tr.records-actions-row {
+    background-color: transparent;
+}
+
+.wide {
+    width: 100%;
+}
+
+.part-history-vs {
+    width: 45%;
+}
+
+/* ---- settings ---- */
+
+.settings-group {
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+}
+
+.settings-group:last-child {
+    margin-bottom: 0;
+}
+
+.settings-group-heading {
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+}
+
+.settings-group--danger {
+    border-color: var(--color-danger);
+}
+
+.settings-group--danger .settings-group-heading {
+    color: var(--color-danger);
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-row:last-child {
+    border-bottom: none;
+}
+
+.settings-row-text {
+    min-width: 0;
+}
+
+.settings-row-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.settings-row-desc {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 0.15rem;
+}
+
+.settings-row--block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.settings-backup-detail {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin: 0.25rem 0 0;
+}
+
+.settings-control {
+    width: auto;
+    min-width: 10rem;
+    max-width: 12rem;
+    flex-shrink: 0;
+}
+
+.settings-file-input {
+    width: auto;
+    min-width: 10rem;
+    max-width: 14rem;
+    flex-shrink: 0;
+}
+
+.settings-switch {
+    flex-shrink: 0;
+    margin-bottom: 0;
+    padding-left: 2.5em;
+}
+
+/* ---- utility ---- */
+
+.hidden {
+    display: none;
+}
+
+.blade-text {
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* ---- footer ---- */
+
+footer .nav-link {
+    font-size: 0.875rem;
+}
+
+/* ---- spin animation ---- */
+
 .spinme {
     animation: bigspin 1s 1;
 }
@@ -187,7 +893,61 @@ footer {
     animation: bigspin 1s linear infinite;
 }
 @keyframes bigspin {
-    100% { 
+    100% {
         transform: rotate(1440deg);
     }
+}
+
+
+/* setting/selecting bey pulse animation */
+@keyframes bey-set-pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+    45% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 3px white);
+    }
+}
+
+.panel.bey-set-pulsing {
+    overflow: visible;
+}
+
+.bey-set-pulse {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    animation: bey-set-pulse 0.55s ease;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 767.98px) {
+    .header-logo {
+        max-height: 90px;
+    }
+}
+
+@media (min-width: 576px) {
+    .bey-layout-row {
+        align-items: stretch;
+    }
+}
+
+/* legacy table refs */
+#bey1StatsTable {
+    border: none;
+    width: 100%;
+}
+
+#bey1StatsTable > tbody > tr {
+    border: none;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+#bey1StatsTable > tbody > tr:nth-child(1) > th {
+    width: 100%;
 }

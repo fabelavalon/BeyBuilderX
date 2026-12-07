@@ -1,0 +1,146 @@
+/* BeyBuilder X - Modern layout
+ * Card spacing, rounded chrome, constrained main width
+ */
+
+:root {
+    --bs-border-radius: 0.375rem;
+    --bs-border-radius-sm: 0.25rem;
+    --bs-border-radius-lg: 0.5rem;
+    --bs-btn-border-radius: 0.375rem;
+    --bs-modal-border-radius: 0.5rem;
+    --btn-control-height: 2.25rem;
+    /* chrome uses spacing/shadows instead of hairlines; strong borders stay */
+    --color-border: transparent;
+}
+
+.app-main {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+}
+
+header {
+    padding: 0.25rem 0.5rem;
+    box-shadow: var(--shadow-header, none);
+}
+
+.header-logo {
+    margin-top: -11px;
+}
+
+footer {
+    padding: 0.75rem 1rem;
+    margin-top: auto;
+}
+
+.panel {
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-panel, none);
+}
+
+.modal-content {
+    box-shadow: var(--shadow-panel, none);
+}
+
+.panel-body {
+    padding: 1rem;
+}
+
+.panel-heading {
+    padding: 0.6rem 1rem;
+}
+
+.bey-layout-row {
+    margin-bottom: 1rem;
+}
+
+.select-basic,
+.select-list,
+.form-control,
+.modal-body input[type="number"] {
+    border-radius: 0.375rem;
+}
+
+.btn-primary,
+.btn-danger,
+.btn-success,
+.btn-warning {
+    margin: 0.2rem;
+    border-radius: 0.375rem;
+}
+
+.db-bey-card {
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+.db-bey-header {
+    margin-bottom: 0.75rem;
+}
+
+.db-bey-summary {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.db-summary-tile {
+    border-radius: 0.375rem;
+    padding: 0.45rem 0.5rem;
+}
+
+.db-finish-table {
+    margin-bottom: 0.75rem;
+}
+
+.db-bey-actions {
+    gap: 0.5rem;
+}
+
+.db-bey-actions-row {
+    gap: 0.35rem;
+}
+
+.parts-records-body {
+    gap: 0.75rem;
+}
+
+.parts-records-panel {
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+}
+
+.parts-records-results {
+    padding: 0.75rem;
+}
+
+.settings-group {
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.settings-group-heading {
+    padding: 0.6rem 1rem;
+}
+
+.settings-row {
+    padding: 0.75rem 1rem;
+}
+
+#recordsSpace > .records-table {
+    border-bottom: none;
+}
+
+#recordsSpace > .records-table .records-actions-row > * {
+    border-bottom: none;
+}
+
+@media (max-width: 767.98px) {
+    .app-main {
+        padding: 0.75rem 0.5rem 1.5rem;
+    }
+
+    #recordsSpace {
+        margin-top: 1rem;
+    }
+}

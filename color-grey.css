@@ -1,0 +1,362 @@
+/* BeyBuilder X - Grey color theme */
+
+:root {
+    --color-bg: #3a3a3a;
+    --color-surface: #4a4a4a;
+    --color-surface-alt: #545454;
+    --color-border: #6a6a6a;
+    --color-border-strong: #8a8a8a;
+
+    --color-text: #ffffff;
+    --color-text-muted: #d8d8d8;
+    --color-text-on-primary: #ffffff;
+
+    --color-primary: #5a849b;
+    --color-primary-hover: #93b6c8;
+    --color-primary-active: #6a8fa3;
+    --color-focus-ring: rgba(127, 165, 186, 0.4);
+
+    --color-danger: #c04545;
+    --color-danger-hover: #a83a3a;
+    --color-success: #3dba72;
+    --color-success-hover: #34a864;
+    --color-warning: #d4a017;
+    --color-warning-hover: #b88c14;
+
+    --color-input-bg: #5a5a5a;
+    --color-input-border: #7b7b7b;
+    --color-input-hover-bg: #656565;
+    --color-input-hover-border: #7fa5ba;
+
+    --color-header-bg: #3a3a3a;
+    --color-stat-bg: #545454;
+    --color-footer-bg: #3a3a3a;
+
+    --color-nav-link: #c5d6e0;
+    --color-nav-link-hover: #7fa5ba;
+
+    --color-table-header: #545454;
+    --color-table-row-alt: #444444;
+
+    --color-btn-disabled-text: #8a8a8a;
+    --color-btn-disabled-bg: #505050;
+    --color-btn-disabled-border: #606060;
+    --color-btn-active-bg: #606060;
+    --color-btn-active-border: #7b7b7b;
+
+    --color-close: #ffffff;
+    --color-close-hover: #c04545;
+
+    --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-header: 0 1px 0 var(--color-border);
+
+    --meta-theme-color: #434343;
+
+    --color-accent-bey1: #7fa5ba;
+    --color-accent-bey2: #c97070;
+}
+
+
+
+html {
+    background-color: var(--color-bg);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.text-muted {
+    color: var(--color-text-muted) !important;
+}
+
+.settings-row-desc {
+    color: var(--color-text-muted);
+}
+
+.panel,
+.modal-content {
+    background-color: var(--color-surface);
+}
+
+.stat-panel {
+    background-color: var(--color-stat-bg);
+}
+
+header {
+    background-color: var(--color-header-bg);
+}
+
+.header-logo {
+    filter: 
+        /* wide dim glow */
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.7))
+        /* highlight */
+        /* drop-shadow(0 0 3px white) */
+    ;
+}
+.header-version {
+    z-index: 2; /* above logo glow */
+    position: relative;
+}
+
+
+footer {
+    background-color: var(--color-footer-bg);
+    border-color: var(--color-border) !important;
+}
+
+.panel {
+    border-color: var(--color-border);
+}
+
+.panel-heading {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.modal-content {
+    border-color: var(--color-border);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--color-border);
+}
+
+.modal-header--sticky,
+.modal-footer--sticky {
+    background-color: inherit;
+}
+
+.nav-link {
+    color: var(--color-nav-link);
+}
+
+.nav-link:hover {
+    color: var(--color-nav-link-hover);
+}
+
+.select-basic,
+.form-control {
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-input-border);
+}
+
+.select-basic:not([disabled]):hover,
+.form-control:hover {
+    background-color: var(--color-input-hover-bg);
+    border-color: var(--color-input-hover-border);
+}
+
+.select-basic:focus,
+.select-basic.focus,
+.form-control:focus {
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-input-hover-border);
+    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+select:disabled,
+.form-control:disabled {
+    opacity: 0.55;
+}
+
+.select-list {
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-input-border);
+}
+
+.select-list:hover {
+    border-color: var(--color-input-hover-border);
+}
+
+.select-list option:checked {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn-primary {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn-primary:focus,
+.btn-primary.focus {
+    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+.btn-primary:focus-visible {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+    color: var(--color-btn-disabled-text);
+    background-color: var(--color-btn-disabled-bg);
+    border-color: var(--color-btn-disabled-border);
+}
+
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active {
+    color: var(--color-text);
+    background-color: var(--color-btn-active-bg);
+    border-color: var(--color-btn-active-border);
+}
+
+.btn-danger {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-danger-hover);
+    border-color: var(--color-danger-hover);
+}
+
+.btn-danger:focus,
+.btn-danger.focus {
+    box-shadow: 0 0 0 0.2rem rgba(192, 69, 69, 0.35);
+}
+
+.btn-success {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.btn-success:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-success-hover);
+    border-color: var(--color-success-hover);
+}
+
+.btn-success:focus,
+.btn-success.focus {
+    box-shadow: 0 0 0 0.2rem rgba(61, 186, 114, 0.35);
+}
+
+.btn-warning {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-warning);
+    border-color: var(--color-warning);
+}
+
+.btn-warning:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-warning-hover);
+    border-color: var(--color-warning-hover);
+}
+
+.btn-outline-secondary {
+    color: var(--color-text-muted);
+    border-color: var(--color-border-strong);
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-border-strong);
+}
+
+.btn-outline-secondary:focus,
+.btn-outline-secondary.focus {
+    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+.btn-outline-danger {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+    background-color: transparent;
+}
+
+.btn-outline-danger:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-outline-danger:focus,
+.btn-outline-danger.focus {
+    box-shadow: 0 0 0 0.2rem rgba(192, 69, 69, 0.35);
+}
+
+.btn-close {
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+}
+
+.btn-close:hover {
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23c04545'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+}
+
+table {
+    border-color: var(--color-border);
+}
+
+td, th, tr {
+    border-color: var(--color-border);
+}
+
+#recordsSpace > table > tbody > tr:nth-child(1),
+#recordsSpace > table > tbody > tr:nth-child(3) {
+    border-bottom-color: var(--color-border-strong);
+}
+
+.records-table tr:has(th[name="record1"]),
+.records-table tr:has(th[name="record2"]) {
+    background-color: var(--color-table-header);
+}
+
+.db-bey-card,
+.db-summary-tile {
+    border-color: var(--color-border);
+}
+
+.db-bey-card {
+    background-color: var(--color-surface);
+}
+
+.db-summary-tile {
+    background-color: var(--color-stat-bg);
+}
+
+.parts-records-panel,
+.parts-records-results {
+    border-color: var(--color-border);
+    background-color: var(--color-surface-alt);
+}
+
+.modal-body input[type="number"] {
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-input-border);
+}
+
+.modal-body input[type="number"]:focus {
+    border-color: var(--color-input-hover-border);
+    box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+    outline: none;
+}
+
+#winnerLog {
+    color: var(--color-text);
+}
+
+#error {
+    color: var(--color-danger);
+}
