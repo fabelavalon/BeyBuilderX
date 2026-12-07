@@ -999,8 +999,8 @@ function renderDbBeyDetail(doc) {
     if (isNaN(avgPointChangePerRound)) { avgPointChangePerRound = 0; }
 
     dbBeyName.textContent = doc.build.name;
-    dbBeyWeight.textContent = round(doc.build.weight, 2) + "g";
-    dbBeyStats.textContent = "Spin " + doc.build.spin;
+    dbBeyWeight.textContent = "~" + round(doc.build.weight, 2) + "g";
+    dbBeyStats.textContent = doc.build.spin + " spin";
     dbWinPercent.textContent = avgWinPercent + "%";
     dbPPW.textContent = avgPPW;
     dbPPL.textContent = avgPPL;
