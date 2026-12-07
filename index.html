@@ -367,8 +367,8 @@
 
                             <div class="db-bey-actions">
                                 <div class="db-bey-actions-row">
-                                    <button class="btn btn-primary btn-sm" onclick="dbSetBey(1)">Set Bey 1</button>
-                                    <button class="btn btn-primary btn-sm" onclick="dbSetBey(2)">Set Bey 2</button>
+                                    <button class="btn btn-primary btn-sm" onclick="dbSetBey(1, this)">Set Bey 1</button>
+                                    <button class="btn btn-primary btn-sm" onclick="dbSetBey(2, this)">Set Bey 2</button>
                                     <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#editBeyPopup">Edit</button>
                                     <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#areYouSure">Delete</button>
                                 </div>
@@ -581,7 +581,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="clearMatchupHistory()">Yes, Clear the current mathcup</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="clearMatchupHistory()">Yes, Clear the current matchup</button>
                 </div>
             </div>
         </div>
@@ -699,7 +699,7 @@
                                 <div class="settings-row-label">Clear database</div>
                                 <div class="settings-row-desc">Permanently delete all beys, records, and settings</div>
                             </div>
-                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#areYouSure2">Clear</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#areYouSure2">Clear</button>
                         </div>
                     </div>
                 </div>

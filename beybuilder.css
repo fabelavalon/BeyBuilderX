@@ -898,6 +898,30 @@ footer .nav-link {
     }
 }
 
+
+/* setting/selecting bey pulse animation */
+@keyframes bey-set-pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+    45% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 3px white);
+    }
+}
+
+.panel.bey-set-pulsing {
+    overflow: visible;
+}
+
+.bey-set-pulse {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    animation: bey-set-pulse 0.55s ease;
+}
+
 /* ---- responsive ---- */
 
 @media (max-width: 767.98px) {

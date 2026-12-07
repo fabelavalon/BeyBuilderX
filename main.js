@@ -204,7 +204,7 @@ var matchRoundCount = 0;
 var ICON_COPY = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>';
 var ICON_TRASH = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>';
 
-function updateBeyPanelHeading(whichBey, name) {
+function updateBeyPanelHeading(whichBey, name, shouldAnimate) {
     var heading = whichBey === 1 ? bey1PanelHeading : bey2PanelHeading;
     var label = whichBey === 1 ? "Beyblade 1" : "Beyblade 2";
     if (!heading) {
@@ -212,9 +212,35 @@ function updateBeyPanelHeading(whichBey, name) {
     }
     if (name && name.length > 0) {
         heading.textContent = label + ": " + name;
+        if (shouldAnimate) {
+            animateBeySetPulse(heading);
+        }
     } else {
         heading.textContent = label;
     }
+}
+
+function animateBeySetPulse(el) {
+    if (!el) {
+        return;
+    }
+    var panel = el.closest(".panel");
+    el.classList.remove("bey-set-pulse");
+    if (panel) {
+        panel.classList.remove("bey-set-pulsing");
+    }
+    // force reflow so re-triggering restarts the animation
+    void el.offsetWidth;
+    el.classList.add("bey-set-pulse");
+    if (panel) {
+        panel.classList.add("bey-set-pulsing");
+    }
+    el.addEventListener("animationend", function () {
+        el.classList.remove("bey-set-pulse");
+        if (panel) {
+            panel.classList.remove("bey-set-pulsing");
+        }
+    }, { once: true });
 }
 
 function recomputeBeyPartsLayout(whichBey) {
@@ -697,7 +723,7 @@ function generateBey1(){
         addBeyblade(bey1);
         error.textContent = "";
         bey1Is.textContent = "" + bey1.name;
-        updateBeyPanelHeading(1, bey1.name);
+        updateBeyPanelHeading(1, bey1.name, true);
         showBeybladeStats(bey1, 1);
         createWinButtons();
         clearUndoStack();
@@ -804,7 +830,7 @@ function generateBey2(){
         addBeyblade(bey2);
         error.textContent = "";
         bey2Is.textContent = "" + bey2.name;
-        updateBeyPanelHeading(2, bey2.name);
+        updateBeyPanelHeading(2, bey2.name, true);
         showBeybladeStats(bey2, 2);
         createWinButtons();
         clearUndoStack();
@@ -1336,13 +1362,16 @@ function copyStats() {
     //console.log(dbCopiedStats);
     navigator.clipboard.writeText(dbCopiedStats);
 }
-function dbSetBey(beyNumber=1) {
-    showBeybladeStats(dbBey, beyNumber);
+function dbSetBey(beyNumber=1, button) {
+    animateBeySetPulse(button);
     if (beyNumber==1) {
         bey1=dbBey;
+        updateBeyPanelHeading(1, dbBey.name, true);
     } else {
         bey2=dbBey;
+        updateBeyPanelHeading(2, dbBey.name, true);
     }
+    showBeybladeStats(dbBey, beyNumber);
     createWinButtons();
     clearUndoStack();
 }
@@ -1405,7 +1434,7 @@ function showBeybladeStats(bey, whichBey) {
                 console.log(JSON.stringify(doc));
                 if(!err){
                     bey1Is.textContent = "BeyBlade 1 is: " + doc.build.name;
-                    updateBeyPanelHeading(1, doc.build.name);
+                    updateBeyPanelHeading(1, doc.build.name, false);
                     bey1Stats.textContent = "Weight: " + round(doc.build.weight, 2) + " grams";
                     bey1SO.textContent = "Spin Win/Loss: " + doc.build.winsSO + " / " + doc.build.loseSO;
                     bey1Bst.textContent = "Burst Win/Loss: " + doc.build.winsBst + " / " + doc.build.loseBst;
@@ -1422,7 +1451,7 @@ function showBeybladeStats(bey, whichBey) {
             beyBladeDBX.get(bey.id, function(err, doc) {
                 if(!err){
                     bey2Is.textContent = "BeyBlade 2 is: " + doc.build.name;
-                    updateBeyPanelHeading(2, doc.build.name);
+                    updateBeyPanelHeading(2, doc.build.name, false);
                     bey2Stats.textContent = "Weight: " + round(doc.build.weight,2) + " grams";
                     bey2SO.textContent = "Spin Win/Loss: " + doc.build.winsSO + " / " + doc.build.loseSO;
                     bey2Bst.textContent = "Burst Win/Loss: " + doc.build.winsBst + " / " + doc.build.loseBst;
@@ -1698,6 +1727,9 @@ function refreshUI(){
     showBeybladeStats(bey1, 1);
     showBeybladeStats(bey2, 2);
     displayRecords();
+    if (selectedBey && selectedBey.value && dbBeySpace && !dbBeySpace.classList.contains("hidden")) {
+        setDbBey();
+    }
 }
 
 /**
